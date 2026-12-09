@@ -1,0 +1,105 @@
+/* ============================================================
+   Impressão / PDF A4
+   Estratégia: window.print() + @page A4 (ver RNF06 / RN13).
+   Layout compacto inspirado no calendário de referência:
+   vários meses por página, dias da semana por extenso e
+   "entrega p/Nome" no dia de troca.
+   ============================================================ */
+
+@page {
+  size: A4;
+  margin: 8mm;
+}
+
+@media print {
+  html, body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .aplicativo { min-height: 0; display: block; }
+
+  /* Oculta toda a interface interativa e o cabeçalho da página */
+  .barra-superior,
+  .navegacao-superior,
+  .navegacao-inferior,
+  .botao,
+  .banner,
+  .aviso-construcao,
+  .nao-imprimir,
+  .cabecalho-pagina {
+    display: none !important;
+  }
+
+  .conteudo {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    gap: 3mm;
+  }
+
+  .view { display: none !important; }
+  .view.ativa { display: block !important; }
+
+  /* ===== Calendário compacto (vários meses por página) ===== */
+  #view-calendario .calendario-lista { display: none !important; }
+  #view-calendario .calendario-grid { display: flex !important; }
+
+  .calendario-meses { gap: 3mm; }
+
+  .calendario-mes {
+    padding: 2mm;
+    gap: 1mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .calendario-mes__titulo {
+    font-size: 11pt;
+    padding-bottom: 1mm;
+  }
+
+  /* Dias da semana por extenso na impressão */
+  .calendario-grid__semana { display: none !important; }
+  .calendario-grid__semana--impressao {
+    display: grid !important;
+    gap: 0.5mm;
+    padding-bottom: 0.5mm;
+  }
+  .calendario-grid__dia-semana {
+    font-size: 5.5pt;
+    text-transform: uppercase;
+  }
+
+  .calendario-grid__dias { gap: 0.5mm; }
+
+  .calendario-celula,
+  .calendario-celula--vazia {
+    min-height: 10mm;
+    padding: 0.5mm;
+    gap: 0.5mm;
+    border-radius: 0;
+  }
+
+  .calendario-celula__numero { font-size: 6pt; }
+  .calendario-celula__pessoa { font-size: 6.5pt; }
+
+  /* Entrega: "entrega p/Nome" em vermelho (sem o chip da tela) */
+  .entrega {
+    background: none !important;
+    padding: 0;
+    border-radius: 0;
+  }
+  .entrega__tela { display: none !important; }
+  .entrega__impressao {
+    display: inline !important;
+    font-size: 5.5pt;
+    color: #C00000 !important;
+  }
+
+  /* Evita quebra de página dentro de um cartão/mês */
+  .cartao {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

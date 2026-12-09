@@ -1,0 +1,104 @@
+/* ============================================================
+   Design Tokens — Rota da Capelinha
+   Fonte de referência: Prototipo/RotaCapelinha_design_system.md
+   (Material 3, tema claro por padrão)
+   ============================================================ */
+
+/*
+  Fontes (Merriweather Sans, Poppins, Spline Sans Mono):
+  para manter 100% offline, os arquivos devem ser hospedados em
+  assets/fonts/ e registrados aqui via @font-face. Até que sejam
+  adicionados, o sistema usa fontes nativas do sistema como fallback.
+
+  @font-face {
+    font-family: "Merriweather Sans";
+    src: url("../assets/fonts/merriweather-sans.woff2") format("woff2");
+    font-weight: 400 800;
+    font-display: swap;
+  }
+*/
+
+:root {
+  /* Cores — tema claro */
+  --cor-primaria: #00335F;
+  --cor-on-primaria: #FFFFFF;
+  --cor-primaria-container: #1E4A7A;
+  --cor-on-primaria-container: #FFFFFF;
+
+  --cor-secundaria: #515F74;
+  --cor-on-secundaria: #FFFFFF;
+  --cor-secundaria-container: #D2E0F9;
+  --cor-on-secundaria-container: #0E1C2E;
+
+  --cor-terciaria: #4C2A00;
+  --cor-on-terciaria: #FFFFFF;
+  --cor-terciaria-container: #FFDCBD;
+  --cor-on-terciaria-container: #2C1600;
+
+  --cor-erro: #BA1A1A;
+  --cor-on-erro: #FFFFFF;
+  --cor-erro-container: #FFDAD6;
+  --cor-on-erro-container: #410002;
+
+  /* Destaque de entrega (handoff) */
+  --cor-entrega-fundo: #FFEEE0;
+  --cor-entrega-texto: #683C00;
+
+  /* Superfícies */
+  --cor-fundo: #F9F9FE;
+  --cor-on-fundo: #1A1C1F;
+  --cor-superficie: #F9F9FE;
+  --cor-superficie-lowest: #FFFFFF;
+  --cor-superficie-low: #F3F3F8;
+  --cor-superficie-container: #EEEDF2;
+  --cor-superficie-high: #E8E8EC;
+  --cor-superficie-highest: #E2E2E7;
+  --cor-on-superficie: #1A1C1F;
+  --cor-superficie-variante: #DFE2EC;
+  --cor-on-superficie-variante: #42474F;
+  --cor-contorno: #737780;
+  --cor-contorno-variante: #C3C6D0;
+
+  /* Tipografia */
+  --fonte-display: "Merriweather Sans", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
+  --fonte-titulo: "Poppins", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
+  --fonte-mono: "Spline Sans Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --tamanho-display: 36px;
+  --tamanho-display-mobile: 28px;
+  --tamanho-headline-lg: 26px;
+  --tamanho-headline-md: 20px;
+  --tamanho-titulo-lg: 18px;
+  --tamanho-titulo-md: 16px;
+  --tamanho-corpo-lg: 16px;
+  --tamanho-corpo-md: 15px;
+  --tamanho-corpo-sm: 13px;
+  --tamanho-rotulo-lg: 15px;
+  --tamanho-rotulo-md: 13px;
+  --tamanho-rotulo-sm: 12px;
+  --tamanho-mono-md: 15px;
+
+  /* Espaçamento */
+  --espaco-xs: 4px;
+  --espaco-sm: 8px;
+  --espaco-md: 16px;
+  --espaco-lg: 24px;
+  --espaco-xl: 32px;
+  --espaco-secao: 40px;
+  --espaco-margem-pagina: 16px;
+
+  /* Raios (cantos arredondados) */
+  --raio-sm: 6px;
+  --raio-md: 12px;
+  --raio-lg: 16px;
+  --raio-xl: 24px;
+  --raio-full: 9999px;
+
+  /* Movimento */
+  --duracao-mudanca: 120ms;
+  --duracao-entrada: 220ms;
+  --duracao-saida: 150ms;
+
+  /* Alvo de toque mínimo */
+  --alvo-toque: 48px;
+}

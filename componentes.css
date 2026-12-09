@@ -1,0 +1,514 @@
+/* ============================================================
+   Componentes — botões, cartões, campos, listas, badges, banners
+   ============================================================ */
+
+/* Botões */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-sm);
+  min-height: var(--alvo-toque);
+  padding: var(--espaco-xs) var(--espaco-lg);
+  border: none;
+  border-radius: var(--raio-md);
+  font-size: var(--tamanho-rotulo-lg);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--duracao-mudanca) ease-out, color var(--duracao-mudanca) ease-out;
+}
+
+.botao .icone { font-size: 20px; }
+
+.botao--primario {
+  background: var(--cor-primaria);
+  color: var(--cor-on-primaria);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.botao--primario:hover { background: var(--cor-primaria-container); }
+
+.botao--secundario {
+  background: var(--cor-secundaria-container);
+  color: var(--cor-on-secundaria-container);
+}
+
+.botao--secundario:hover { background: var(--cor-superficie-variante); }
+
+.botao--destrutivo {
+  background: var(--cor-erro);
+  color: var(--cor-on-erro);
+}
+
+.botao--destrutivo:hover { opacity: 0.9; }
+
+/* Cartões */
+.cartao {
+  background: var(--cor-superficie-lowest);
+  border: 1px solid var(--cor-contorno-variante);
+  border-radius: var(--raio-lg);
+  padding: var(--espaco-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-lg);
+}
+
+.cartao__cabecalho { display: flex; flex-direction: column; gap: var(--espaco-xs); }
+
+.cartao__titulo {
+  font-family: var(--fonte-display);
+  font-size: var(--tamanho-headline-md);
+  font-weight: 700;
+  color: var(--cor-on-superficie);
+}
+
+.cartao__subtitulo { font-size: var(--tamanho-corpo-sm); color: var(--cor-on-superficie-variante); }
+
+.cartao--destrutivo {
+  background: var(--cor-erro-container);
+  border-color: var(--cor-erro);
+}
+
+/* Campos de formulário */
+.campo { display: flex; flex-direction: column; gap: var(--espaco-xs); }
+
+.campo__rotulo {
+  font-size: var(--tamanho-rotulo-lg);
+  font-weight: 600;
+  color: var(--cor-on-superficie);
+}
+
+.entrada {
+  min-height: var(--alvo-toque);
+  padding: var(--espaco-sm) var(--espaco-md);
+  border: 1px solid var(--cor-contorno);
+  border-radius: var(--raio-md);
+  background: var(--cor-superficie-lowest);
+  color: var(--cor-on-superficie);
+  font-family: inherit;
+  font-size: var(--tamanho-corpo-lg);
+  width: 100%;
+}
+
+.entrada:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 2px var(--cor-primaria);
+}
+
+/* Lista de pessoas */
+.lista-pessoas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--espaco-sm); }
+
+.lista-pessoas__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-sm);
+  min-height: 56px;
+  padding: var(--espaco-xs) var(--espaco-sm);
+  border: 1px solid var(--cor-contorno-variante);
+  border-radius: var(--raio-md);
+  background: var(--cor-superficie-low);
+}
+
+/* Badge de entrega */
+.entrega {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--espaco-xs) var(--espaco-sm);
+  border-radius: var(--raio-full);
+  background: var(--cor-entrega-fundo);
+  color: var(--cor-entrega-texto);
+  font-size: var(--tamanho-rotulo-sm);
+  font-weight: 500;
+}
+
+.entrega__impressao { display: none; }
+
+/* Banner de feedback */
+.banner {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-sm);
+  padding: var(--espaco-md);
+  border: 1px solid var(--cor-contorno-variante);
+  border-radius: var(--raio-md);
+  background: var(--cor-secundaria-container);
+  color: var(--cor-on-secundaria-container);
+  font-size: var(--tamanho-corpo-md);
+}
+
+.banner[hidden] { display: none; }
+
+/* ============================================================
+   Tela Regras
+   ============================================================ */
+
+/* Grade de configuração (2 colunas em telas médias) */
+.grade-configuracao {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-md);
+}
+
+/* Campo numérico (input + sufixo "dias") */
+.campo-numero {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-sm);
+}
+
+.campo-numero > span {
+  font-size: var(--tamanho-corpo-lg);
+  color: var(--cor-on-superficie-variante);
+}
+
+.entrada--dias {
+  width: 72px;
+  text-align: center;
+  font-family: var(--fonte-mono);
+}
+
+/* Alternância (checkbox com rótulo rico) */
+.alternancia {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espaco-md);
+  padding: var(--espaco-md);
+  border: 1px solid var(--cor-contorno-variante);
+  border-radius: var(--raio-md);
+  background: var(--cor-superficie-low);
+  cursor: pointer;
+}
+
+.alternancia input {
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--cor-primaria);
+}
+
+.alternancia__titulo {
+  display: block;
+  font-size: var(--tamanho-titulo-md);
+  font-weight: 600;
+  color: var(--cor-on-superficie);
+}
+
+.alternancia__descricao {
+  display: block;
+  font-size: var(--tamanho-corpo-sm);
+  color: var(--cor-on-superficie-variante);
+}
+
+/* Itens da lista de pessoas */
+.lista-pessoas__nome {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--tamanho-titulo-md);
+  font-weight: 600;
+  color: var(--cor-on-superficie);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.alca {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  flex-shrink: 0;
+  color: var(--cor-on-superficie-variante);
+  cursor: grab;
+  user-select: none;
+}
+
+.alca .icone { font-size: 20px; }
+
+.lista-pessoas__item.arrastando { opacity: 0.5; }
+
+.controles-ordem {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-xs);
+  flex-shrink: 0;
+}
+
+/* Botões de ícone (ordem/remoção) */
+.botao-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--alvo-toque);
+  height: var(--alvo-toque);
+  border: none;
+  border-radius: var(--raio-full);
+  background: transparent;
+  color: var(--cor-on-superficie-variante);
+  cursor: pointer;
+  transition: background-color var(--duracao-mudanca) ease-out, color var(--duracao-mudanca) ease-out;
+}
+
+.botao-icone .icone { font-size: 20px; }
+
+.botao-icone:hover {
+  background: var(--cor-superficie-variante);
+  color: var(--cor-on-superficie);
+}
+
+.botao-icone--perigo:hover {
+  background: var(--cor-erro-container);
+  color: var(--cor-on-erro-container);
+}
+
+/* Adicionar pessoa */
+.adicionar-pessoa {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-sm);
+  padding-top: var(--espaco-sm);
+  border-top: 1px solid var(--cor-contorno-variante);
+}
+
+/* Mensagem de erro inline */
+.erro {
+  margin: 0;
+  color: var(--cor-erro);
+  font-size: var(--tamanho-corpo-sm);
+}
+
+.erro[hidden] { display: none; }
+
+/* Tela Dados */
+.entrada--arquivo {
+  padding: var(--espaco-sm);
+  cursor: pointer;
+}
+
+.entrada--arquivo::file-selector-button {
+  margin-right: var(--espaco-md);
+  min-height: 36px;
+  padding: var(--espaco-xs) var(--espaco-md);
+  border: none;
+  border-radius: var(--raio-sm);
+  background: var(--cor-secundaria-container);
+  color: var(--cor-on-secundaria-container);
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ============================================================
+   Calendário + Próximas Entregas
+   ============================================================ */
+
+.calendario-meses {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-lg);
+}
+
+.calendario-mes__titulo {
+  font-family: var(--fonte-display);
+  font-size: var(--tamanho-headline-md);
+  font-weight: 700;
+  color: var(--cor-on-superficie);
+  padding-bottom: var(--espaco-sm);
+  border-bottom: 1px solid var(--cor-contorno-variante);
+}
+
+.calendario-acao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-sm);
+  padding-top: var(--espaco-xs);
+}
+
+.calendario-resumo {
+  font-size: var(--tamanho-corpo-sm);
+  color: var(--cor-on-superficie-variante);
+}
+
+/* Lista vertical (mobile) */
+.calendario-lista {
+  display: flex;
+  flex-direction: column;
+}
+
+.calendario-dia {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-sm);
+  padding: var(--espaco-sm) 0;
+  border-bottom: 1px solid var(--cor-contorno-variante);
+}
+
+.calendario-dia:last-child { border-bottom: none; }
+
+.calendario-dia__numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: var(--raio-md);
+  background: var(--cor-superficie-container);
+  font-family: var(--fonte-mono);
+  font-size: var(--tamanho-mono-md);
+  font-weight: 600;
+  color: var(--cor-on-superficie);
+}
+
+.calendario-dia__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.calendario-dia__pessoa {
+  font-size: var(--tamanho-titulo-md);
+  font-weight: 600;
+  color: var(--cor-on-superficie);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.calendario-dia__semana {
+  font-size: var(--tamanho-corpo-sm);
+  color: var(--cor-on-superficie-variante);
+}
+
+/* Grid 7 colunas (desktop) */
+.calendario-grid {
+  display: none;
+  flex-direction: column;
+  gap: var(--espaco-xs);
+}
+
+.calendario-grid__semana {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--espaco-xs);
+  text-align: center;
+  padding-bottom: var(--espaco-xs);
+}
+
+.calendario-grid__semana--impressao { display: none; }
+
+.calendario-grid__dia-semana {
+  font-size: var(--tamanho-rotulo-md);
+  font-weight: 600;
+  color: var(--cor-on-superficie-variante);
+}
+
+.calendario-grid__dias {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--espaco-xs);
+}
+
+.calendario-celula {
+  min-height: 96px;
+  padding: var(--espaco-xs);
+  border: 1px solid var(--cor-contorno-variante);
+  border-radius: var(--raio-sm);
+  background: var(--cor-superficie-lowest);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--espaco-xs);
+}
+
+.calendario-celula--vazia {
+  min-height: 96px;
+  border-radius: var(--raio-sm);
+  background: var(--cor-superficie-low);
+  opacity: 0.5;
+}
+
+.calendario-celula__numero {
+  font-family: var(--fonte-mono);
+  font-size: var(--tamanho-mono-md);
+  font-weight: 600;
+  color: var(--cor-on-superficie);
+}
+
+.calendario-celula__corpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-xs);
+}
+
+.calendario-celula__pessoa {
+  font-size: var(--tamanho-rotulo-md);
+  font-weight: 600;
+  color: var(--cor-on-superficie);
+  line-height: 1.2;
+}
+
+/* Lista de entregas */
+.lista-entregas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-sm);
+}
+
+.lista-entregas__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-xs);
+  padding: var(--espaco-sm) var(--espaco-md);
+  border: 1px solid var(--cor-contorno-variante);
+  border-radius: var(--raio-md);
+  background: var(--cor-superficie-low);
+}
+
+.lista-entregas__data {
+  font-family: var(--fonte-mono);
+  font-size: var(--tamanho-mono-md);
+  font-weight: 600;
+  color: var(--cor-on-superficie);
+}
+
+.lista-entregas__fluxo {
+  font-size: var(--tamanho-corpo-md);
+  color: var(--cor-on-superficie);
+}
+
+.lista-entregas__vazio {
+  padding: var(--espaco-sm) 0;
+  color: var(--cor-on-superficie-variante);
+}
+
+@media (min-width: 768px) {
+  .calendario-lista { display: none; }
+  .calendario-grid { display: flex; }
+
+  .calendario-acao {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 640px) {
+  .grade-configuracao { grid-template-columns: 1fr 1fr; }
+
+  .adicionar-pessoa {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: var(--espaco-md);
+  }
+
+  .adicionar-pessoa .campo { flex: 1; }
+}
