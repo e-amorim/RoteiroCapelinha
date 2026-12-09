@@ -10,6 +10,8 @@
   function obterElementos() {
     return {
       dataInicial: document.getElementById('regras-data-inicial'),
+      dataSeletor: document.getElementById('regras-data-seletor'),
+      dataCalendario: document.getElementById('regras-data-calendario'),
       permanenciaPadrao: document.getElementById('regras-permanencia-padrao'),
       personalizada: document.getElementById('regras-personalizada'),
       lista: document.getElementById('regras-lista-pessoas'),
@@ -66,6 +68,35 @@
       saida += digitos[i];
     }
     return saida;
+  }
+
+  // Abre o seletor nativo de data (showPicker quando disponível).
+  function abrirSeletorData() {
+    var seletor = elementos.dataSeletor;
+    seletor.value = estado.configuracao.dataInicial || '';
+    try {
+      if (typeof seletor.showPicker === 'function') {
+        seletor.showPicker();
+      } else {
+        seletor.focus();
+        seletor.click();
+      }
+    } catch (e) {
+      seletor.focus();
+      seletor.click();
+    }
+  }
+
+  // Aplica uma data ISO (aaaa-mm-dd) vinda do seletor nativo.
+  function aplicarDataISO(iso) {
+    if (!iso) return;
+    estado.configuracao.dataInicial = iso;
+    elementos.dataInicial.value = dataParaTela(iso);
+    mostrarErro('');
+    persistir();
+    if (RC.calendario && typeof RC.calendario.sincronizarMesInicial === 'function') {
+      RC.calendario.sincronizarMesInicial(iso);
+    }
   }
 
   function persistir() {
@@ -229,13 +260,12 @@
         elementos.dataInicial.value = dataParaTela(estado.configuracao.dataInicial);
         return;
       }
-      mostrarErro('');
-      estado.configuracao.dataInicial = iso;
-      elementos.dataInicial.value = dataParaTela(iso);
-      persistir();
-      if (RC.calendario && typeof RC.calendario.sincronizarMesInicial === 'function') {
-        RC.calendario.sincronizarMesInicial(iso);
-      }
+      aplicarDataISO(iso);
+    });
+
+    elementos.dataCalendario.addEventListener('click', abrirSeletorData);
+    elementos.dataSeletor.addEventListener('change', function () {
+      aplicarDataISO(elementos.dataSeletor.value);
     });
 
     elementos.permanenciaPadrao.addEventListener('change', function () {
