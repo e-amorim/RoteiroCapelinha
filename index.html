@@ -54,6 +54,20 @@
       <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
       <rect x="6" y="14" width="12" height="8"/>
     </symbol>
+    <symbol id="icone-lua" viewBox="0 0 24 24">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </symbol>
+    <symbol id="icone-sol" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="5"/>
+      <line x1="12" y1="1" x2="12" y2="3"/>
+      <line x1="12" y1="21" x2="12" y2="23"/>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+      <line x1="1" y1="12" x2="3" y2="12"/>
+      <line x1="21" y1="12" x2="23" y2="12"/>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+    </symbol>
   </svg>
 
   <div class="aplicativo">
@@ -81,6 +95,11 @@
             <span>Dados</span>
           </a>
         </nav>
+
+        <button id="tema-alternar" class="botao-tema" type="button" aria-label="Alternar entre tema claro e escuro">
+          <svg class="icone icone--lua" aria-hidden="true"><use href="#icone-lua"/></svg>
+          <svg class="icone icone--sol" aria-hidden="true"><use href="#icone-sol"/></svg>
+        </button>
       </div>
     </header>
 
@@ -89,7 +108,7 @@
       <section id="view-regras" class="view" data-view="regras">
         <div class="cabecalho-pagina">
           <h1 class="cabecalho-pagina__titulo">Regras</h1>
-          <p class="cabecalho-pagina__descricao">Defina a data inicial, os dias de permanência e a sequência das pessoas da comunidade.</p>
+          <p class="cabecalho-pagina__descricao">Defina a data inicial, os dias de permanência e a sequência das pessoas do grupo.</p>
         </div>
 
         <!-- Configurações -->
@@ -100,10 +119,16 @@
           </header>
 
           <div class="grade-configuracao">
-            <label class="campo">
-              <span class="campo__rotulo">Data Inicial</span>
-              <input id="regras-data-inicial" class="entrada" type="text" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" autocomplete="off" />
-            </label>
+            <div class="campo">
+              <label class="campo__rotulo" for="regras-data-inicial">Data Inicial</label>
+              <div class="campo-data">
+                <input id="regras-data-inicial" class="entrada" type="text" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" autocomplete="off" />
+                <input id="regras-data-seletor" class="entrada-data-seletor" type="date" aria-hidden="true" tabindex="-1" />
+                <button id="regras-data-calendario" class="botao-data" type="button" aria-label="Abrir calendário para escolher a data inicial">
+                  <svg class="icone"><use href="#icone-calendario"/></svg>
+                </button>
+              </div>
+            </div>
 
             <label class="campo">
               <span class="campo__rotulo">Permanência Padrão</span>
@@ -151,7 +176,7 @@
       <section id="view-calendario" class="view" data-view="calendario">
         <div class="cabecalho-pagina">
           <h1 class="cabecalho-pagina__titulo">Calendário</h1>
-          <p class="cabecalho-pagina__descricao">Acompanhe quem está com a Capelinha em cada dia e imprima o calendário A4.</p>
+          <p class="cabecalho-pagina__descricao">Acompanhe quem está com a Capelinha em cada dia e imprima o calendário em uma folha A4</p>
         </div>
 
         <!-- Filtros -->
