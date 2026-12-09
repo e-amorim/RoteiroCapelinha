@@ -7,6 +7,44 @@
   var ROTA_PADRAO = 'regras';
   var inicializadores = [];
 
+  var CHAVE_TEMA = 'rota_capelinha_tema';
+
+  function aplicarTema(tema) {
+    var raiz = document.documentElement;
+    if (tema === 'dark') {
+      raiz.classList.add('dark');
+      raiz.classList.remove('light');
+    } else {
+      raiz.classList.add('light');
+      raiz.classList.remove('dark');
+    }
+  }
+
+  function temaAtual() {
+    return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+  }
+
+  function temaDoSistema() {
+    return (global.matchMedia && global.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+
+  function alternarTema() {
+    var novo = temaAtual() === 'dark' ? 'light' : 'dark';
+    aplicarTema(novo);
+    try { global.localStorage.setItem(CHAVE_TEMA, novo); } catch (e) {}
+  }
+
+  function iniciarTema() {
+    var salvo = null;
+    try { salvo = global.localStorage.getItem(CHAVE_TEMA); } catch (e) {}
+    aplicarTema((salvo === 'dark' || salvo === 'light') ? salvo : temaDoSistema());
+
+    var botao = document.getElementById('tema-alternar');
+    if (botao) {
+      botao.addEventListener('click', alternarTema);
+    }
+  }
+
   function rotaAtual() {
     var hash = global.location.hash.replace('#', '');
     return ROTAS.indexOf(hash) !== -1 ? hash : ROTA_PADRAO;
@@ -60,6 +98,9 @@
   RC.ROTAS = ROTAS;
 
   global.addEventListener('hashchange', rotear);
+
+  // Aplica o tema o mais cedo possível (antes do primeiro paint).
+  iniciarTema();
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', iniciar);
