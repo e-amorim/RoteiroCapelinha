@@ -141,6 +141,48 @@ button { font: inherit; }
 
 .botao-tema .icone { font-size: 22px; }
 
+/* Agrupamento das ações da barra superior */
+.acoes-barra {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-sm);
+  flex-shrink: 0;
+}
+
+/* Botão de instalação do app (aparece quando o navegador permite instalar) */
+.botao-instalar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-sm);
+  min-height: var(--alvo-toque);
+  flex-shrink: 0;
+  padding: 0 var(--espaco-md);
+  border: 1px solid var(--cor-primaria);
+  border-radius: var(--raio-full);
+  background: var(--cor-primaria);
+  color: var(--cor-on-primaria);
+  font-size: var(--tamanho-rotulo-lg);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--duracao-mudanca) ease-out;
+}
+
+.botao-instalar[hidden] { display: none; }
+
+.botao-instalar:hover { background: var(--cor-primaria-container); }
+
+.botao-instalar .icone { font-size: 20px; }
+
+/* Mobile: apenas o ícone para não apertar a barra superior */
+.botao-instalar span { display: none; }
+.botao-instalar { width: var(--alvo-toque); padding: 0; }
+
+@media (min-width: 768px) {
+  .botao-instalar span { display: inline; }
+  .botao-instalar { width: auto; }
+}
+
 /* Mostra lua (ir para escuro) no tema claro; sol (ir para claro) no escuro */
 .botao-tema .icone--sol { display: none; }
 .dark .botao-tema .icone--sol { display: inline-block; }
