@@ -1,0 +1,55 @@
+{
+  "id": "/rota-da-capelinha",
+  "name": "Rota da Capelinha",
+  "short_name": "Rota",
+  "description": "Gerencie a circulação da Capelinha entre as famílias: regras, calendário A4 e próximas entregas.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#F9F9FE",
+  "theme_color": "#00335F",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "assets/icons/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Regras",
+      "short_name": "Regras",
+      "url": "./index.html#regras",
+      "icons": [{ "src": "assets/icons/icone-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Calendário",
+      "short_name": "Calendário",
+      "url": "./index.html#calendario",
+      "icons": [{ "src": "assets/icons/icone-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Dados",
+      "short_name": "Dados",
+      "url": "./index.html#dados",
+      "icons": [{ "src": "assets/icons/icone-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
