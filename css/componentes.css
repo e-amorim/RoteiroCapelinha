@@ -164,6 +164,51 @@
   color: var(--cor-on-superficie-variante);
 }
 
+/* Campo de data (input texto + botão de calendário) */
+.campo-data {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-sm);
+}
+
+.campo-data .entrada { flex: 1; min-width: 0; }
+
+/* Seletor nativo oculto (âncora do showPicker) */
+.entrada-data-seletor {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 48px;
+  height: 48px;
+  opacity: 0;
+  border: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+.botao-data {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--alvo-toque);
+  height: var(--alvo-toque);
+  flex-shrink: 0;
+  border: 1px solid var(--cor-contorno);
+  border-radius: var(--raio-md);
+  background: var(--cor-superficie-lowest);
+  color: var(--cor-on-superficie-variante);
+  cursor: pointer;
+  transition: background-color var(--duracao-mudanca) ease-out, color var(--duracao-mudanca) ease-out;
+}
+
+.botao-data:hover {
+  background: var(--cor-superficie-container);
+  color: var(--cor-on-superficie);
+}
+
+.botao-data .icone { font-size: 20px; }
+
 .entrada--dias {
   width: 72px;
   text-align: center;
