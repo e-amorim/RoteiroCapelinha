@@ -45,6 +45,58 @@
     }
   }
 
+  // ------------------------------------------------------------
+  // Instalação como aplicativo (PWA)
+  // ------------------------------------------------------------
+
+  var eventoInstalacao = null;
+
+  function iniciarInstalacao() {
+    var botao = document.getElementById('botao-instalar');
+
+    // Já está rodando como app instalado: não oferecer instalação.
+    var instalado = (global.matchMedia && global.matchMedia('(display-mode: standalone)').matches) ||
+      global.navigator.standalone === true;
+    if (instalado) return;
+
+    global.addEventListener('beforeinstallprompt', function (evento) {
+      evento.preventDefault();
+      eventoInstalacao = evento;
+      if (botao) botao.hidden = false;
+    });
+
+    global.addEventListener('appinstalled', function () {
+      eventoInstalacao = null;
+      if (botao) botao.hidden = true;
+    });
+
+    if (botao) {
+      botao.addEventListener('click', function () {
+        if (!eventoInstalacao) return;
+        var evento = eventoInstalacao;
+        eventoInstalacao = null;
+        botao.hidden = true;
+        evento.prompt();
+        if (evento.userChoice && typeof evento.userChoice.then === 'function') {
+          evento.userChoice.then(function () {});
+        }
+      });
+    }
+  }
+
+  function registrarServiceWorker() {
+    if (!('serviceWorker' in global.navigator)) return;
+    if (global.location.protocol !== 'http:' && global.location.protocol !== 'https:') return;
+
+    global.addEventListener('load', function () {
+      global.navigator.serviceWorker.register('sw.js').catch(function (erro) {
+        if (global.console && global.console.warn) {
+          global.console.warn('Service worker não registrado:', erro);
+        }
+      });
+    });
+  }
+
   function rotaAtual() {
     var hash = global.location.hash.replace('#', '');
     return ROTAS.indexOf(hash) !== -1 ? hash : ROTA_PADRAO;
@@ -101,6 +153,8 @@
 
   // Aplica o tema o mais cedo possível (antes do primeiro paint).
   iniciarTema();
+  iniciarInstalacao();
+  registrarServiceWorker();
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', iniciar);
