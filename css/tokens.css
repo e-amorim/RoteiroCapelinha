@@ -102,3 +102,85 @@
   /* Alvo de toque mínimo */
   --alvo-toque: 48px;
 }
+
+/* ============================================================
+   Tema escuro
+   Estratégia: classe `.dark` no <html> (darkMode: 'class').
+   Também segue automaticamente o sistema quando nenhuma
+   preferência foi definida (.light/.dark ausentes).
+   ============================================================ */
+
+:root.dark {
+  --cor-primaria: #A3C9FF;
+  --cor-on-primaria: #00315C;
+  --cor-primaria-container: #1E4A7A;
+  --cor-on-primaria-container: #D3E3FF;
+
+  --cor-secundaria: #B9C7E0;
+  --cor-on-secundaria: #233144;
+  --cor-secundaria-container: #3A485C;
+  --cor-on-secundaria-container: #D5E3FC;
+
+  --cor-terciaria: #FCB974;
+  --cor-on-terciaria: #492900;
+  --cor-terciaria-container: #6B3E00;
+  --cor-on-terciaria-container: #FFDCBD;
+
+  --cor-erro: #FFB4AB;
+  --cor-on-erro: #690005;
+  --cor-erro-container: #93000A;
+  --cor-on-erro-container: #FFDAD6;
+
+  --cor-fundo: #121317;
+  --cor-on-fundo: #E2E2E7;
+  --cor-superficie: #121317;
+  --cor-superficie-lowest: #0C0E11;
+  --cor-superficie-low: #1A1C1F;
+  --cor-superficie-container: #1E2023;
+  --cor-superficie-high: #282A2E;
+  --cor-superficie-highest: #333538;
+  --cor-on-superficie: #E2E2E7;
+  --cor-superficie-variante: #42474F;
+  --cor-on-superficie-variante: #C3C6D0;
+  --cor-contorno: #8D919A;
+  --cor-contorno-variante: #42474F;
+}
+
+/* Segue o sistema quando o usuário ainda não definiu preferência. */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light):not(.dark) {
+    --cor-primaria: #A3C9FF;
+    --cor-on-primaria: #00315C;
+    --cor-primaria-container: #1E4A7A;
+    --cor-on-primaria-container: #D3E3FF;
+
+    --cor-secundaria: #B9C7E0;
+    --cor-on-secundaria: #233144;
+    --cor-secundaria-container: #3A485C;
+    --cor-on-secundaria-container: #D5E3FC;
+
+    --cor-terciaria: #FCB974;
+    --cor-on-terciaria: #492900;
+    --cor-terciaria-container: #6B3E00;
+    --cor-on-terciaria-container: #FFDCBD;
+
+    --cor-erro: #FFB4AB;
+    --cor-on-erro: #690005;
+    --cor-erro-container: #93000A;
+    --cor-on-erro-container: #FFDAD6;
+
+    --cor-fundo: #121317;
+    --cor-on-fundo: #E2E2E7;
+    --cor-superficie: #121317;
+    --cor-superficie-lowest: #0C0E11;
+    --cor-superficie-low: #1A1C1F;
+    --cor-superficie-container: #1E2023;
+    --cor-superficie-high: #282A2E;
+    --cor-superficie-highest: #333538;
+    --cor-on-superficie: #E2E2E7;
+    --cor-superficie-variante: #42474F;
+    --cor-on-superficie-variante: #C3C6D0;
+    --cor-contorno: #8D919A;
+    --cor-contorno-variante: #42474F;
+  }
+}
