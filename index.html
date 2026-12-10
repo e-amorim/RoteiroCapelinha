@@ -4,6 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rota da Capelinha</title>
+  <meta name="description" content="Gerencie a circulação da Capelinha entre as famílias: regras, calendário A4 e próximas entregas.">
+  <meta name="theme-color" content="#00335F">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Rota">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/componentes.css">
@@ -68,6 +77,11 @@
       <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
       <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
     </symbol>
+    <symbol id="icone-instalar" viewBox="0 0 24 24">
+      <rect x="6" y="2" width="12" height="20" rx="2"/>
+      <line x1="12" y1="7" x2="12" y2="14"/>
+      <polyline points="9 11 12 14 15 11"/>
+    </symbol>
   </svg>
 
   <div class="aplicativo">
@@ -96,10 +110,17 @@
           </a>
         </nav>
 
-        <button id="tema-alternar" class="botao-tema" type="button" aria-label="Alternar entre tema claro e escuro">
-          <svg class="icone icone--lua" aria-hidden="true"><use href="#icone-lua"/></svg>
-          <svg class="icone icone--sol" aria-hidden="true"><use href="#icone-sol"/></svg>
-        </button>
+        <div class="acoes-barra">
+          <button id="botao-instalar" class="botao-instalar" type="button" aria-label="Instalar o aplicativo" hidden>
+            <svg class="icone" aria-hidden="true"><use href="#icone-instalar"/></svg>
+            <span>Instalar</span>
+          </button>
+
+          <button id="tema-alternar" class="botao-tema" type="button" aria-label="Alternar entre tema claro e escuro">
+            <svg class="icone icone--lua" aria-hidden="true"><use href="#icone-lua"/></svg>
+            <svg class="icone icone--sol" aria-hidden="true"><use href="#icone-sol"/></svg>
+          </button>
+        </div>
       </div>
     </header>
 
