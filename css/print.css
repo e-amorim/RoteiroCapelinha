@@ -84,7 +84,7 @@
   .calendario-celula__numero { font-size: 6pt; }
   .calendario-celula__pessoa { font-size: 6.5pt; }
 
-  /* Entrega: "entrega p/Nome" em vermelho (sem o chip da tela) */
+  /* Entrega: "entrega p/Nome" usando a cor de destaque (handoff) da paleta */
   .entrega {
     background: none !important;
     padding: 0;
@@ -94,7 +94,7 @@
   .entrega__impressao {
     display: inline !important;
     font-size: 5.5pt;
-    color: #C00000 !important;
+    color: #683C00 !important;
   }
 
   /* Evita quebra de página dentro de um cartão/mês */
