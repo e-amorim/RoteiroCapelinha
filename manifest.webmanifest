@@ -1,7 +1,7 @@
 {
   "id": "/rota-da-capelinha",
   "name": "Rota da Capelinha",
-  "short_name": "Rota",
+  "short_name": "Capelinha",
   "description": "Gerencie a circulação da Capelinha entre as famílias: regras, calendário A4 e próximas entregas.",
   "lang": "pt-BR",
   "dir": "ltr",
